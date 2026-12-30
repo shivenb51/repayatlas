@@ -1,0 +1,51 @@
+@import "@fontsource-variable/hanken-grotesk";
+@import "tailwindcss";
+
+/* Design tokens. Teal always means money in. The rust ramp always means money overdue,
+   and gets darker as the debt gets older. */
+@theme {
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --color-ink: #16232b;
+  --color-body: #43525b;
+  --color-muted: #64737c;
+  --color-line: #dde4e6;
+  --color-canvas: #f3f6f6;
+  --color-pine: #0e3b38;
+  --color-teal: #00897b;
+  --color-teal-dark: #006a60;
+  --color-teal-soft: #dff2ef;
+  --color-age-1: #e89a5b;
+  --color-age-2: #d06f2c;
+  --color-age-3: #a94c17;
+  --color-age-4: #702f0e;
+  --color-rust-soft: #fbe9dc;
+  --color-iris: #4f63c6;
+  --color-iris-soft: #e8ebfa;
+}
+
+@layer base {
+  body { @apply bg-canvas text-body font-sans text-sm antialiased; font-feature-settings: "tnum"; }
+  h1, h2, h3 { @apply text-ink; text-wrap: balance; }
+  button, select, summary, a { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(14 59 56 / 0.45); }
+}
+
+@layer components {
+  .panel { @apply bg-white border border-line rounded-lg; }
+  .input { @apply w-full h-9 rounded-md border border-[#c5cfd3] bg-white px-2.5 text-sm text-ink placeholder:text-muted; }
+  textarea.input { @apply h-20 py-2; }
+  .btn { @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-md font-semibold whitespace-nowrap border border-transparent transition-colors disabled:opacity-50; }
+  .btn-primary { @apply bg-teal-dark text-white hover:bg-pine; }
+  .btn-plain { @apply bg-white border-[#c5cfd3] text-ink hover:bg-canvas; }
+  .btn-warn { @apply bg-white border-age-2 text-age-3 hover:bg-rust-soft; }
+  .link { @apply font-semibold text-teal-dark hover:underline underline-offset-2; }
+  .table { @apply w-full text-left; }
+  .table th { @apply h-10 px-3 text-[13px] font-semibold text-muted border-b border-line whitespace-nowrap; }
+  .table td { @apply h-12 px-3 border-b border-line/70 whitespace-nowrap; }
+  .table tbody tr:last-child td { @apply border-b-0; }
+  .num { @apply text-right!; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
